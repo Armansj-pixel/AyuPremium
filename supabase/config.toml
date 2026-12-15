@@ -1,0 +1,5 @@
+[functions.ayu-create-order]
+verify_jwt = true
+
+[functions.ayu-dana-notif]
+verify_jwt = false
