@@ -19,7 +19,7 @@ Keep the existing SIMPIN HTTP Request action. Add a second HTTP Request action t
 - Header: `Content-Type: text/plain`
 - Body: MacroDroid Magic Text → **Notification Text**
 
-The webhook only accepts notifications containing the merchant name **Carlo Tech Payment** and a readable `Rp...` amount. It matches the exact amount to one unexpired pending AyuApps QRIS bill. Keep the SIMPIN action separate; do not replace its endpoint.
+The webhook only accepts the DANA notification pattern `Rp... diterima di Carlo Tech Payment` and matches the exact amount to one unexpired pending AyuApps QRIS bill. Keep the SIMPIN action separate; do not replace its endpoint. SIMPIN is currently paused. Before SIMPIN is reactivated alongside AyuApps, coordinate non-overlapping unique-amount ranges across both projects; a shared static merchant notification contains the amount and merchant name, not the originating app/order ID.
 
 ## 3. Set the first administrator
 
