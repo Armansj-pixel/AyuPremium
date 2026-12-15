@@ -1,6 +1,6 @@
 "use client";
 
-import { FormEvent, useEffect, useState } from "react";
+import { type FormEvent, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, Plus, Power, RefreshCw } from "lucide-react";
@@ -9,7 +9,7 @@ type Category={id:string;name:string};
 type Product={id:string;name:string;slug:string;price:number;is_active:boolean;validity_days:number|null;license_type:string;delivery_method:string;category_id:string|null};
 const money=(n:number)=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
 export default function AdminPage(){
- const supabase=createClient();const router=useRouter();
+ const supabase=useMemo(()=>createClient(),[]);const router=useRouter();
  const [allowed,setAllowed]=useState(false);const [loading,setLoading]=useState(true);const [categories,setCategories]=useState<Category[]>([]);const [products,setProducts]=useState<Product[]>([]);const [error,setError]=useState("");const [saving,setSaving]=useState(false);
  const [name,setName]=useState("");const [category,setCategory]=useState("");const [price,setPrice]=useState("");const [days,setDays]=useState("30");const [description,setDescription]=useState("");const [license,setLicense]=useState("official_reseller");const [delivery,setDelivery]=useState("manual");
  const load=async()=>{const [c,p]=await Promise.all([supabase.from("categories").select("id,name").eq("is_active",true).order("sort_order"),supabase.from("products").select("id,name,slug,price,is_active,validity_days,license_type,delivery_method,category_id").order("created_at",{ascending:false})]);if(c.error||p.error){setError(c.error?.message??p.error?.message??"Gagal memuat.");return;}setCategories(c.data??[]);setProducts((p.data??[]) as Product[]);};
