@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft, LogOut, PackageCheck, UserRound } from "lucide-react";
@@ -8,7 +8,7 @@ import { createClient } from "@/lib/supabase/client";
 const money=(n:number)=>new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(n);
 type Order={id:string;order_number:string;status:string;grand_total:number;created_at:string;payments:{amount:number;status:string;provider:string}[]};
 export default function AccountPage(){
- const supabase=createClient();const router=useRouter();
+ const supabase=useMemo(()=>createClient(),[]);const router=useRouter();
  const [email,setEmail]=useState("");const [name,setName]=useState("");const [orders,setOrders]=useState<Order[]>([]);const [loading,setLoading]=useState(true);
  useEffect(()=>{(async()=>{const {data:{user}}=await supabase.auth.getUser();if(!user){router.replace("/login");return;}setEmail(user.email??"");setName(user.user_metadata?.full_name??"Pelanggan");const {data}=await supabase.from("orders").select("id,order_number,status,grand_total,created_at,payments(amount,status,provider)").order("created_at",{ascending:false}).limit(30);setOrders((data??[]) as unknown as Order[]);setLoading(false);})();},[router,supabase]);
  const logout=async()=>{await supabase.auth.signOut();router.replace("/");router.refresh();};
